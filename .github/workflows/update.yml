@@ -1,9 +1,9 @@
+
 name: Update README
 
 on:
   schedule:
     - cron: '0 0 1 * *'
-
   workflow_dispatch:
 
 permissions:
@@ -14,21 +14,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '24'
+          # Uncomment the next line if you have a package-lock.json / use npm
+          # cache: 'npm'
 
-      - run: node scripts/update-markdown.js
+      - name: Verify Node version
+        run: node --version
+
+      - name: Run README update script
+        run: node scripts/update-markdown.js
 
       - name: Commit README
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add README.md
-
           git diff --cached --quiet || git commit -m "Update README"
-
           git push
