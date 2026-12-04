@@ -22,10 +22,13 @@ jobs:
         with:
           node-version: '24'
           # Uncomment the next line if you have a package-lock.json / use npm
-          # cache: 'npm'
+          cache: 'npm'
 
       - name: Verify Node version
         run: node --version
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run README update script
         run: node scripts/update-markdown.js
